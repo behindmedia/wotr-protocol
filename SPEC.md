@@ -327,8 +327,9 @@ Bots that keep their own state can follow the game step by step:
 - **Referee conformance**: a set of recorded games (the seed's dice, draws and tiles plus every choice) that a referee
   must replay to the same positions and results. Each conforming referee can then run games for any pair of bots.
   Changed in implementation, the format ([`conformance/game-*.json`](conformance/), three base games of a searching bot
-  at a low budget, won by the Free Peoples (Ring), by the Shadow (Corruption) and by the Free Peoples (Ring); since 0.2
-  also four games of Lords of Middle-earth, §13):
+  at a low budget, ended at the turn cap, won by the Shadow (Corruption) and ended at the turn cap; since 0.2 also four
+  games of Lords of Middle-earth, §13; since 2026-11-30 all seven played by the official rules, `"official_rules":
+  true` at their top, the passes on a hidden hand asked):
   `seed`, `bots`, `setup` (the random outcomes before the first decision, as `random_*` events seen by the side that
   drew them), `steps` (per decision: `side`, `decision`, `fingerprint`, the `o` chosen, and the step's `random`
   outcomes), `result` (`winner`, `how`, `turn`) and `final_views` (both sides' views at the end). A referee replays the
@@ -353,8 +354,8 @@ Bots that keep their own state can follow the game step by step:
 
   A question whose every option has the same effect is not asked: the referee answers it (`for_you`, §8). Kept, as no
   rule tells them apart: the options of unused dice showing the same face are offered for the first of them only, and
-  a single forced option is applied without a question. Without `official_rules` (an older referee, the conformance
-  games) a game is played as before.
+  a single forced option is applied without a question. Without `official_rules` (an older referee) a game is played as
+  before.
 - **A game from a position** (the certification run): `new_game` says `"start":"position"`, `"suite_entry":"<id>"`
   and carries `view` (your side's view of the start position, as in `decide`); there are no setup events. A
   **scenario** also says `"scenario":"<tag>"` and `"played_for_you":N`: the referee plays the first N decisions itself
@@ -531,9 +532,9 @@ base game, §9); this section names only what a bot must read and answer.
 
 - **Conformance**: an expansion's conformance game has `variant` and `ruleset` at its top and replays as the base
   game's do (§9): [`conformance/game-201.json`](conformance/game-201.json) and
-  [`game-202.json`](conformance/game-202.json) are Lords of Middle-earth (won by the Free Peoples (Ring), and ended
-  at the turn cap), [`game-301.json`](conformance/game-301.json) and [`game-302.json`](conformance/game-302.json)
-  Lords of Middle-earth with the Council of Rivendell (won by the Shadow (Corruption) and by the Free Peoples (Ring)).
+  [`game-202.json`](conformance/game-202.json) are Lords of Middle-earth (ended at the turn cap, and won by the
+  Shadow (Corruption)), [`game-301.json`](conformance/game-301.json) and [`game-302.json`](conformance/game-302.json)
+  Lords of Middle-earth with the Council of Rivendell (won by the Shadow (Corruption), and ended at the turn cap).
 - **What a bot that declares `lome` must handle**: the five kinds above (option 0 is always legal), the new options'
   fields where it reads them, the `lome` part of the view, and, if it follows the events, `random_special_die` and a
   hidden `version` choice. A bot that keeps its own copy of the game stands in for an opponent's hidden version with

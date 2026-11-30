@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2, 2026-11-30: the conformance games by the official rules
+
+The protocol is unchanged. All seven conformance games are recorded anew, played by the official rules (§9):
+`"official_rules": true` at their top, every option the rulebook allows offered (`no_effect` marking those that change
+nothing) and the passes on a hidden hand asked. The base games now say `wotr-bot/0.2`. Before, they were played by the
+pruned rules, whose option lists the reference engine keeps changing as it leaves out more options that change nothing
+(Combat cards with no effect, 2026-11-30); a referee by the official rules is unaffected by such changes. New results:
+101 and 103 end at the turn cap, 102 is won by the Shadow (Corruption); 201 ends at the turn cap, 202 is won by the
+Shadow (Corruption); 301 is won by the Shadow (Corruption), 302 ends at the turn cap.
+
 ## 0.2, 2026-11-25: every card question a scenario
 
 The protocol is unchanged. The position suite (`positions/suite-base.jsonl`): 698 entries, 114 scenarios. Every
