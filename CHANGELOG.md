@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.2, 2026-12-02: five rulings
+
+The protocol is unchanged. The reference referee follows five rulings decided after an audit of the Card Almanac's
+rulings against the rulebooks and the cards:
+
+- **"Faramir's Rangers"** (base) is always playable: the card has no "Play if", and a card may be played when its
+  effects cannot be fully applied (rulebook p. 22). Played with no Shadow Army to strike and no Free Peoples Army in
+  Osgiliath, it changes nothing (`no_effect`).
+- **"Horde from the East"** (base) is playable whenever the Southrons & Easterlings are "At War", its only "Play if".
+  It recruits in a free region on the eastern edge of the map, and nothing when none is free (`no_effect`).
+- **The Witch-king, Chief of the Ringwraiths** (Lords of Middle-earth) may replace the Black Captain while the
+  Fellowship is on the Mordor Track; he still cannot be placed with the Fellowship there.
+- **"We Shall Get It"** (Lords of Middle-earth) is also offered for the Hunt tile drawn by "Orc Patrol", "Isildur's
+  Bane" and "Foul Thing from the Deep" (Hunt-triggering cards); not for "The Breaking of the Fellowship" nor for "The
+  Gates are Closed".
+- **Meriadoc and Peregrin, Hobbits of the Shire** (Lords of Middle-earth, the Council of Rivendell) may cancel the
+  standard Hunt tile drawn by "Isildur's Bane" (cancelling a tile is not reducing its damage) and by "The Breaking of
+  the Fellowship" (then nobody separates for that tile, and, as that card is no Hunt, "Worn with Sorrow and Toil" is
+  not triggered): a `GUIDE_ABILITY` decision, as in a Hunt.
+
+Conformance game 201: three new Shadow questions ("We Shall Get It" after a Hunt card's tile, steps 331, 383 and 545),
+each declined, so the rest of the game, its result and its final views are unchanged. Game 202: four Action decisions
+offer "Faramir's Rangers" (`no_effect`) as well (steps 493, 499, 502 and 512): their fingerprints follow, and the `o` of
+the same choice moves past the new options at steps 493, 499 and 502; the result and the final views are unchanged.
+The other five games are unchanged. The position suite: entry `g579-188` offers "Faramir's Rangers" (`no_effect`) at
+its first decision, its fingerprint and `covers` (`offered:no_effect`) follow.
+
 ## 0.2, 2026-11-30: the conformance games by the official rules
 
 The protocol is unchanged. All seven conformance games are recorded anew, played by the official rules (§9):
