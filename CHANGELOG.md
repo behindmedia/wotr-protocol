@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3, 2026-12-08: positions of the expansions
+
+WPN (`wpn1`, [positions/README.md](positions/README.md)) covers every ruleset: the ruleset field `base-2e+` and the
+canonical key (`base-2e+lome:council`, `base-2e+lome+wome:council,treebeard`, …), the expansions' Characters, cards
+(`L`/`W` + side + deck + number) and faction figures inside the base fields, and the fields `sd=` (LoME's special dice),
+`ct=` (the Council's tokens), `fa=`, `fd=`, `fo=` (WoME's factions, Faction dice and placed Faction cards). Base lines
+are unchanged, byte for byte; the position suite stays the base game's.
+
 ## 0.3, 2026-12-08: Warriors of Middle-earth
 
 0.3 adds the expansion **Warriors of Middle-earth** (§15): the rulesets `wome`, `wome:treebeard`, and both expansions
