@@ -1,15 +1,16 @@
-# WotR Bot Protocol (draft 0.2)
+# WotR Bot Protocol (draft 0.3)
 
 A text protocol that lets computer opponents for **War of the Ring, Second Edition** (the base game and, since 0.2,
-the expansion **Lords of Middle-earth** with and without its Council of Rivendell) play each other, and people, whatever
+the expansion **Lords of Middle-earth** with and without its Council of Rivendell, since 0.3 **Warriors of
+Middle-earth**, alone or with Lords of Middle-earth, with and without Treebeard) play each other, and people, whatever
 language or rules engine each is written in. Draft for discussion with the authors of other War of the Ring bots
-(0.1: 2026-10-21; 0.2: 2026-10-24); nothing here is final.
+(0.1: 2026-10-21; 0.2: 2026-10-24; 0.3: 2026-12-08); nothing here is final.
 
 **Status (2026-10-24).** A referee implementing this draft runs as an open, hosted referee (§12; "Connecting your bot"
 at the end), which also seats bots in games against people (§14). Where the implementation had to settle what the
 draft left open, or differs from it, the text says **changed in implementation:** at that place. **0.2** adds the
 rulesets and Lords of Middle-earth (§13) and is backwards compatible: a 0.1 bot keeps working unchanged and is only
-ever given base games (CHANGELOG.md). The `game` clock is used in online play (§14); matches use `per_decision`, and
+ever given base games (CHANGELOG.md). **0.3** adds Warriors of Middle-earth (§15), backwards compatible the same way. The `game` clock is used in online play (§14); matches use `per_decision`, and
 forfeiting on a timeout is a rule of the hosted referee's matches (§12).
 
 ## 1. Why this shape
@@ -198,14 +199,15 @@ five kinds and some options for Lords of Middle-earth (§13); a base game asks o
   every other choice of that many Settlements:
   `{"o":5,"kind":"use_die","die":6,"face":"MUSTER","action":"voice_of_saruman","upgrade":false,"regions":["south-dunland"]}`.
 
-A referee must not add kinds without a protocol version change (0.2 is one: §13); a bot must answer any kind it
+A referee must not add kinds without a protocol version change (0.2 is one: §13; 0.3 another: §15); a bot must answer any kind it
 receives (option 0 is always a legal fallback).
 
 ## 6. The vocabulary
 
-Stable, lower-case keys from the rulebook's names; the full lists are in [`vocabulary/vocabulary-0.2.json`](vocabulary/vocabulary-0.2.json)
-(a superset of [`vocabulary-0.1.json`](vocabulary/vocabulary-0.1.json), the base game's, which stays as it was; what
-Lords of Middle-earth adds is marked `"expansion": "lome"` there and listed in §13).
+Stable, lower-case keys from the rulebook's names; the full lists are in [`vocabulary/vocabulary-0.3.json`](vocabulary/vocabulary-0.3.json)
+(a superset of [`vocabulary-0.2.json`](vocabulary/vocabulary-0.2.json) and [`vocabulary-0.1.json`](vocabulary/vocabulary-0.1.json),
+the base game's, which stay as they were; what Lords of Middle-earth adds is marked `"expansion": "lome"` there and
+listed in §13, what Warriors of Middle-earth adds `"expansion": "wome"`, §15).
 
 - **Sides**: `FREE_PEOPLES`, `SHADOW`.
 - **Nations**: `DWARVES`, `ELVES`, `GONDOR`, `NORTH`, `ROHAN`, `ISENGARD`, `SAURON`, `SOUTHRONS_EASTERLINGS`.
@@ -328,7 +330,7 @@ Bots that keep their own state can follow the game step by step:
   must replay to the same positions and results. Each conforming referee can then run games for any pair of bots.
   Changed in implementation, the format ([`conformance/game-*.json`](conformance/), three base games of a searching bot
   at a low budget, ended at the turn cap, won by the Shadow (Corruption) and ended at the turn cap; since 0.2 also four
-  games of Lords of Middle-earth, §13; since 2026-11-30 all seven played by the official rules, `"official_rules":
+  games of Lords of Middle-earth, §13, and since 0.3 six of Warriors of Middle-earth, §15; since 2026-11-30 all played by the official rules, `"official_rules":
   true` at their top, the passes on a hidden hand asked):
   `seed`, `bots`, `setup` (the random outcomes before the first decision, as `random_*` events seen by the side that
   drew them), `steps` (per decision: `side`, `decision`, `fingerprint`, the `o` chosen, and the step's `random`
@@ -401,7 +403,8 @@ A bot's `info` (§4) is in its answers' lines, so the log keeps it: whoever may 
 2. **Shared randomness for fairness**: should the referee commit to the seed in advance (a hash in `new_game`,
    revealed in `game_over`), so both authors can verify the dice?
 3. **Expansions** (Lords, Kings, Warriors of Middle-earth): Lords of Middle-earth and its Council of Rivendell are in
-   0.2 (§13); Kings and Warriors of Middle-earth later, the same way (a ruleset key, `variant`, new kinds).
+   0.2 (§13), Warriors of Middle-earth in 0.3 (§15); Kings of Middle-earth later, the same way (a ruleset key,
+   `variant`, new kinds).
 4. **Remote play between servers** (each author hosts their own bot): settled for 0.1 as the bot dialling the
    referee's WebSocket with a token (§2).
 5. **Human play**: the same protocol could let a person's client play through a referee; out of scope for 0.1 and 0.2
@@ -574,6 +577,110 @@ within its game's time.
 - **Refusals**: `unavailable`, `unauthorized` (also "waits for the admin's approval", "was suspended"), `rate_limited`,
   `busy` (as many connections as the bot may have).
 
+## 15. Warriors of Middle-earth (0.3)
+
+0.3 adds the expansion **Warriors of Middle-earth** (Ares Games), alone or with Lords of Middle-earth, with and without
+its **Treebeard** variant. Everything of 0.2 is unchanged for the base game and Lords of Middle-earth: a 0.1 or 0.2 bot
+keeps working and is only ever given the rulesets it declares. The expansion's rules are its rulebook's with the
+expansions' Card Almanac's rulings (§9); this section names only what a bot must read and answer.
+
+**Where it is played.** The hosted referee, the sandbox and online play (§12, §14) offer Warriors of Middle-earth games
+once the expansion is released on wotr.behindmedia.com; until then a referee implementing 0.3 and the conformance
+games below are where a bot is checked.
+
+- **Version**: a 0.3 referee says `"protocol":"wotr-bot/0.3"` in its `hello` and accepts any `wotr-bot/0.x` bot.
+- **Rulesets** (a bot's `hello` declares those it plays, §13): `wome` (Warriors of Middle-earth), `wome:treebeard`
+  (with Treebeard), and both expansions together: `lome+wome`, `lome+wome:council`, `lome+wome:treebeard`,
+  `lome+wome:council,treebeard`. `new_game` has `"rules": "base-2e"`, `variant` the expansions then their variants
+  (`["wome"]`, `["wome","treebeard"]`, `["lome","wome","council","treebeard"]`) and `ruleset` the canonical key. Note
+  the comma inside `lome+wome:council,treebeard`: a command line that takes rulesets comma-separated must not split it
+  (the example bot splits only before `base`, `lome` or `wome`).
+- **The vocabulary's additions** ([`vocabulary-0.3.json`](vocabulary/vocabulary-0.3.json), each marked
+  `"expansion": "wome"`, keys and short names only):
+  - **Cards**, keyed `wome-` + side + deck + number: the Faction cards `wome-fp-faction-01` … `wome-fp-faction-20` and
+    `wome-sh-faction-01` … `wome-sh-faction-20` (each with its `faction`), the Call to Battle cards `wome-fp-ctb-01` …
+    `wome-fp-ctb-06` and `wome-sh-ctb-01` … `wome-sh-ctb-06` (each with its `back`, `CHARACTER` or `STRATEGY`: the deck
+    whose back it shows), and the base cards WoME replaces, keyed with the replaced card's number (`replaces`):
+    `wome-fp-char-15` ("The Western Way" for `fp-char-15`), `wome-fp-char-18` … `wome-fp-char-22`, `wome-sh-char-01`,
+    `wome-sh-strat-10`, `wome-sh-strat-11`. The replaced cards and the Call to Battle cards not dealt are out of the
+    game (the view's `wome.out_of_game`). New decks (field `deck`): `FACTION`, `CALL_TO_BATTLE`.
+  - **A region**: `the-western-way` (the sea, "At Sea"), neighbour of `grey-havens`, `anfalas`, `lamedon`,
+    `dol-amroth` and `pelargir`, which in these games have it as a neighbour too.
+  - **A Character**: `treebeard` (Free Peoples, with Treebeard only).
+  - **Factions** (`wome.factions`: key, name, side, figures): `dead-men`, `eagles`, `ents` (Free Peoples), `corsairs`,
+    `dunlendings`, `spiders` (Shadow).
+  - **The Faction dice** (`wome.faction_die_faces`, each side's six faces in order) and their faces
+    (`wome.die_faces`): `FACTION_RECRUIT`, `FACTION_PLAY_DRAW`, `FACTION_RECRUIT_PLAY`, `FACTION_RECRUIT_DRAW`,
+    `FACTION_WILD`; the Shadow's die has an `EYE` too.
+- **Decision kinds** added (in a Warriors of Middle-earth game only):
+
+| Kind | The question | Options (`kind` and fields) |
+|---|---|---|
+| `DISCARD_EXCESS_FACTION_CARD` | discard a Faction card face down, down to four | `discard` + `card` |
+| `DEAD_MEN_ESCORT` | the Dead Men enter play: does this Companion go with Strider/Aragorn to Erech | `join` / `stay` + `character`, `to` |
+| `FACTION_FOLLOW` | how many faction figures go along with a Shadow Army's move, attack, advance or retreat | `count` + `count` |
+| `DISBAND_ARMY_OF_THE_DEAD` | at the beginning of an action while the Dead Men are in play: disband the Army of the Dead, or keep it | `disband` + `disband` (true/false) |
+| `FACTION_MOVE` | a faction action's next step: move figures, attack, or stop; also how many go | `faction_move` + `faction`, `from`, `to`; `faction_attack` + `faction`, `from`, `target`; `end_faction_action`; `count` |
+| `FACTION_ATTACK_CONTINUE` | the Army of the Dead attacked: attack the same Army again, or stop | `faction_attack`; `end_faction_action` |
+| `FACTION_RETREAT` | a Shadow Army attacked by a faction retreats (the Shadow decides): where to, how many Nazgûl go, whether each Minion goes | `retreat` + `region`; `count`; `join` / `stay` + `character` |
+| `FACTION_ADVANCE` | the Army of the Dead may advance into the region the attacked Army left | `advance` + `all`; `stay` |
+| `TRANSPORT_SELECTION` | "Ships of Great Draught": which Army the Corsairs carry, along which route, and how many Corsairs go | `transport` + `from`, `route`; `count`; `end_faction_action` |
+| `COMPANION_FLIGHT` | "We Only Need Wings": the Companion or group flying, and the Eagle paid for it | `move_companion` + `character`, `from`, `to`; `pay_faction_figure` + `faction`, `region`; `card_choice`; `end_faction_action` |
+| `ACTION_DIE` | while the Army of the Dead is in play the action is split: first choose the die of the next action (or pass, use an Elven Ring, or with the Council an Action token), then the Free Peoples may disband, then the die's use is declared at `ACTION` | `choose_die` + `die`, `face` (and `faction_die` or `special_die`); `pass`; `elven_ring`; with the Council `use_token` (the Shadow's Action tokens, §13) |
+| `FACTION_ENTRY` | a faction enters play with figures waiting: how many go to this starting region (the rest to its others) | `count` + `count` |
+
+  The counts' `context` names the faction and the regions (`faction`, `region` or `from`, `to`, `available`).
+- **Options** added to the base kinds: `CASUALTY` `faction_casualty` + `faction` (a Dunlending takes the hit, "Armed
+  by Saruman"); `REMOVE_EXCESS_UNIT` `remove_faction_figure` + `faction`, `region` (a Spider, "Huge and Horrible").
+  Die actions (`use_die`'s `action`): `recruit_faction` + `faction` (and `region`, or `card` when a table card's figure
+  is recruited), `bring_faction_into_play` + `faction`, `use_faction_table_card` + `card`, `play_treebeard`. **The
+  Faction die** is `die` 11 with `"faction_die": true` in `use_die`, `skip_die` and `choose_die`.
+- **Hidden information**: the opponent's Faction hand and deck are counts only (`cards.opponent_hand_by_deck`,
+  `cards.decks` count the `FACTION` deck); a card placed on a Faction deck is `null` to the opponent (`wome.deck_order`,
+  the `faction_cards_placed` event); a Call to Battle card played face down shows only its back (the battle's
+  `attacker_card_back`; the `choice` event `{"kind":"combat_card","hidden":true,"deck":…}`). **Secret choices**: a
+  Faction card discarded face down (`DISCARD_EXCESS_FACTION_CARD`), the card "By Chance or by Foresight" or "Servants of
+  Sauron" keeps or places first, the card "The Union of All Our Strength" discards face down, and a card it or "His
+  Will and His Malice" takes back from the face-down discards: the opponent's `choice` event is
+  `{"kind":"card_choice","hidden":true,"card":…}` (the card's question, not the answer).
+- **Events** added: `random_faction_die` (`side`, `face_index` 0–5 in the order of `wome.faction_die_faces`, `face`)
+  among the random outcomes; board events in the same snake_case form, e.g. `faction_die_rolled`,
+  `faction_entered_play`, `faction_figures_recruited`, `faction_figures_moved`, `faction_attack_rolled`,
+  `faction_figures_eliminated`, `faction_left_play`, `faction_card_played`, `faction_deck_reshuffled`,
+  `treebeard_activated`.
+- **The view** gains, in a Warriors of Middle-earth game only, `"wome"` (beside `"lome"` when both expansions play):
+  `ruleset`; `factions` (per faction: `status` `not_in_play`, `in_play` or `out_of_game`; `regions`, its figures per
+  region; `waiting`, figures on its reference card; `pool`, figures not yet in the game; `moved` and `in_battle` while
+  they apply); `faction_dice` per side (`in_pool`, `status` as a standard die's, `face`); `figures_on_cards` (figures
+  held on a table card, by card); `deck_order` per side (cards placed on top or at the bottom of a Faction deck, `null`
+  for one the viewer doesn't know); `with_dead_men` (the Characters with the Army of the Dead); `joined_mid_round`
+  (Characters who joined a Free Peoples Army this round when the Army of the Dead disbanded); `out_of_game`, the cards
+  out of the game per side; and the bit fields `flags`, `call_flags` and `borne_up` (the engine's markers of
+  once-per-turn and once-per-battle effects, e.g. Treebeard active or the battle's Call to Battle effects; a bot may
+  read them as part of the position and need not decode them). Example (the end of a game):
+
+```
+"wome":{"ruleset":"wome",
+        "factions":{"dead-men":{"status":"not_in_play","regions":{},"waiting":0,"pool":5},
+                    "corsairs":{"status":"in_play","regions":{"druadan-forest":1,"umbar":1},"waiting":0,"pool":6}, …},
+        "faction_dice":{"FREE_PEOPLES":{"in_pool":false,"status":"unrolled","face":null},
+                        "SHADOW":{"in_pool":true,"status":"used","face":"FACTION_RECRUIT_PLAY"}},
+        "figures_on_cards":{"wome-fp-faction-01":3},
+        "deck_order":{"FREE_PEOPLES":{"top":[],"bottom":["wome-fp-faction-09","wome-fp-faction-04","wome-fp-faction-03"]}},
+        "flags":0,"with_dead_men":[],
+        "out_of_game":{"FREE_PEOPLES":["fp-char-15",…,"wome-fp-ctb-06"],"SHADOW":["sh-char-01",…]}}
+```
+
+- **Conformance**: [`conformance/game-401.json`](conformance/game-401.json) and
+  [`game-402.json`](conformance/game-402.json) are Warriors of Middle-earth, [`game-501.json`](conformance/game-501.json)
+  and [`game-502.json`](conformance/game-502.json) with Treebeard, [`game-601.json`](conformance/game-601.json) both
+  expansions and [`game-602.json`](conformance/game-602.json) both with the Council of Rivendell and Treebeard; they
+  replay as the base game's do (§9).
+- **What a bot that declares a Warriors of Middle-earth ruleset must handle**: the twelve kinds above (option 0 is
+  always legal), the new options' fields where it reads them, the `wome` part of the view, and, if it follows the
+  events, `random_faction_die` and the hidden choices. A bot that keeps its own copy of the game stands in for the
+  opponent's unseen Faction cards until the game names them.
+
 ## Connecting your bot
 
 1. Start from [`examples/python/random_bot.py`](examples/python/random_bot.py) (standard library only): it answers
@@ -582,7 +689,7 @@ within its game's time.
 2. Run it against a referee locally over stdin/stdout, or dial the hosted referee
    `wss://wotr.behindmedia.com/referee` with a match's seat token (README, "A hosted referee"):
    `python3 random_bot.py --connect wss://wotr.behindmedia.com/referee --token wotr_seat_…`. To play people, connect
-   with a bot key instead (§14; README, "Play people on the site"); to play Lords of Middle-earth, declare it in the
-   `hello`'s `rulesets` (§13).
+   with a bot key instead (§14; README, "Play people on the site"); to play Lords or Warriors of Middle-earth, declare them
+   in the `hello`'s `rulesets` (§13, §15).
 3. Check your bot against the conformance games in [`conformance/`](conformance/): every decision there lists its
    options and the choice made, so a bot can be replayed through them.

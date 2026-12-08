@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A minimal bot for the WotR Bot Protocol (draft 0.2): it answers every decision with a random legal option.
+"""A minimal bot for the WotR Bot Protocol (draft 0.3): it answers every decision with a random legal option.
 
 A template for other authors: Python 3.8+, the standard library only, no other file needed.
 
@@ -13,13 +13,13 @@ Two ways to connect:
       python3 random_bot.py --connect "ws://localhost:8765/referee?token=YOUR-TOKEN"
 
 Options: --seed S (this bot's own generator; otherwise each game's seed_bot), --name NAME, --events (ask for the event
-stream, printed to stderr with --verbose), --rulesets base,lome,lome:council (the rules it declares; default all three).
+stream, printed to stderr with --verbose), --rulesets base,lome,lome:council,wome,... (the rules it declares; default all nine).
 
 Every message is one JSON object; the referee asks, the bot answers with the same "id". The bot never needs the
 rules: each "decide" carries the view of the position and the closed list of options, and the answer is an option's
-"o". Option 0 is always legal. That holds for the expansion Lords of Middle-earth as well (protocol 0.2): its
-decision kinds (SPECIAL_DIE, KEEPER_RING, SETUP_VERSION, SETUP_GUIDE, COUNCIL) and option fields arrive the same way,
-so a bot that only chooses among the listed options can play every ruleset.
+"o". Option 0 is always legal. That holds for the expansions as well: Lords of Middle-earth (protocol 0.2: SPECIAL_DIE,
+KEEPER_RING, SETUP_VERSION, SETUP_GUIDE, COUNCIL) and Warriors of Middle-earth (protocol 0.3: the factions' decision
+kinds) arrive the same way, so a bot that only chooses among the listed options can play every ruleset.
 See SPEC.md for the messages and vocabulary/ for the names.
 """
 
@@ -28,19 +28,22 @@ import base64
 import json
 import os
 import random
+import re
 import socket
 import ssl
 import struct
 import sys
 from urllib.parse import urlparse
 
-PROTOCOL = "wotr-bot/0.2"
+PROTOCOL = "wotr-bot/0.3"
 
-# The rules this bot plays, declared in its hello (protocol 0.2): "base" (the base game), "lome" (Lords of
-# Middle-earth), "lome:council" (with the Council of Rivendell). A referee sends a bot only games of a ruleset it
-# declared; a bot may declare fewer (a bot with an engine of its own declares what its engine knows). Without
-# "rulesets" a bot plays the base game only.
-RULESETS = ["base", "lome", "lome:council"]
+# The rules this bot plays, declared in its hello (protocol 0.2, 0.3): "base" (the base game), "lome" (Lords of
+# Middle-earth), "lome:council" (with the Council of Rivendell), "wome" (Warriors of Middle-earth), "wome:treebeard"
+# (with Treebeard), and both expansions together, "lome+wome" with ":council", ":treebeard" or ":council,treebeard".
+# A referee sends a bot only games of a ruleset it declared; a bot may declare fewer (a bot with an engine of its own
+# declares what its engine knows). Without "rulesets" a bot plays the base game only.
+RULESETS = ["base", "lome", "lome:council", "wome", "wome:treebeard", "lome+wome", "lome+wome:council",
+            "lome+wome:treebeard", "lome+wome:council,treebeard"]
 
 
 def log(*args):
@@ -66,7 +69,7 @@ class Bot:
         kind = message.get("type")
         if kind == "hello":
             answer = {"type": "hello", "id": message.get("id"), "protocol": PROTOCOL, "name": self.name,
-                      "version": "0.2", "author": "example", "events": self.events, "options": [],
+                      "version": "0.3", "author": "example", "events": self.events, "options": [],
                       "rulesets": self.rulesets}
             if self.token:
                 answer["token"] = self.token
@@ -240,7 +243,7 @@ def run_websocket(bot, url):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="A random bot for the WotR Bot Protocol (draft 0.2).")
+    parser = argparse.ArgumentParser(description="A random bot for the WotR Bot Protocol (draft 0.3).")
     parser.add_argument("--connect", help="a referee's WebSocket URL (ws:// or wss://); default: stdin and stdout")
     parser.add_argument("--token", help="the token for a remote referee (also possible as ?token= in the URL)")
     parser.add_argument("--seed", type=int, help="this bot's own seed (default: each game's seed_bot)")
@@ -250,7 +253,8 @@ def main():
                         help="the rulesets it declares, comma-separated (default: %(default)s)")
     parser.add_argument("--verbose", action="store_true", help="print each decision and the events to stderr (asks for events)")
     args = parser.parse_args()
-    rulesets = [r.strip() for r in args.rulesets.split(",") if r.strip()]
+    # Comma-separated; a comma inside a key ("lome+wome:council,treebeard") separates its variants, not two rulesets.
+    rulesets = [r.strip() for r in re.split(r",(?=\s*(?:base|lome|wome)\b)", args.rulesets) if r.strip()]
     bot = Bot(args.name, args.seed, args.events or args.verbose, args.verbose, args.token, rulesets)
     if args.connect:
         run_websocket(bot, args.connect)

@@ -2,23 +2,28 @@
 
 An open text protocol for computer opponents ("bots") for **War of the Ring, Second Edition** to play each other,
 and people, whatever language or rules engine each is written in: the base game and, since 0.2, the expansion **Lords
-of Middle-earth** (with and without its Council of Rivendell).
+of Middle-earth** (with and without its Council of Rivendell), since 0.3 **Warriors of Middle-earth** (alone or with
+Lords of Middle-earth, with and without Treebeard).
 
-- **[SPEC.md](SPEC.md)**: the protocol, draft 0.2. One referee holds the rules; bots receive their side's view and a
+- **[SPEC.md](SPEC.md)**: the protocol, draft 0.3. One referee holds the rules; bots receive their side's view and a
   list of legal options at each decision, and answer with an option id. JSON Lines over stdin/stdout or a WebSocket.
   A bot declares the rules it plays (`rulesets`; none declared: the base game).
 - **[CHANGELOG.md](CHANGELOG.md)**: what changed from version to version.
 - **[vocabulary/](vocabulary/)**: the shared names for regions (with their neighbours), nations, characters, cards
-  (keys and titles only), die faces and Hunt tiles; `vocabulary-0.2.json` adds Lords of Middle-earth (its cards,
-  characters and versions, special dice, Elven Rings, Sméagol tiles, the Council's Action tokens, and the decision
-  kinds and die actions), `vocabulary-0.1.json` is the base game's.
+  (keys and titles only), die faces and Hunt tiles; `vocabulary-0.3.json` adds Warriors of Middle-earth (its cards,
+  The Western Way, Treebeard, the factions, the Faction dice, the decision kinds and die actions) to
+  `vocabulary-0.2.json`, which adds Lords of Middle-earth (its cards, characters and versions, special dice, Elven
+  Rings, Sméagol tiles, the Council's Action tokens, and the decision kinds and die actions) to `vocabulary-0.1.json`,
+  the base game's.
 - **[examples/python/random_bot.py](examples/python/random_bot.py)**: a complete example bot (random legal moves,
-  standard library only), over stdin/stdout or a WebSocket: the template to start from. It speaks 0.2 and declares
-  every ruleset (the base game, Lords of Middle-earth, with the Council of Rivendell).
+  standard library only), over stdin/stdout or a WebSocket: the template to start from. It speaks 0.3 and declares
+  every ruleset (the base game, Lords of Middle-earth, with the Council of Rivendell, Warriors of Middle-earth, with
+  Treebeard, and both expansions together).
 - **[conformance/](conformance/)**: recorded games with every random outcome, option fingerprint and choice, for
   checking a referee or a bot: three of the base game (`game-101` to `game-103`),
   two of Lords of Middle-earth (`game-201`, `game-202`) and two with the Council of Rivendell (`game-301`,
-  `game-302`).
+  `game-302`); two of Warriors of Middle-earth (`game-401`, `game-402`), two with Treebeard (`game-501`, `game-502`)
+  and two of both expansions (`game-601`; `game-602` with the Council and Treebeard).
 
 ## A hosted referee
 
@@ -174,9 +179,10 @@ How to take part, the rules and the limits: **[TOURNAMENTS.md](TOURNAMENTS.md)**
 
 ## Status
 
-Draft 0.2 (2026-10-24), for discussion between the authors of War of the Ring bots: 0.1 with the rulesets and Lords
-of Middle-earth, backwards compatible (a 0.1 bot plays the base game unchanged; CHANGELOG.md). The hosted referee
-speaks 0.2. Issues and pull requests are welcome, especially on the open points at the end of the spec.
+Draft 0.3 (2026-12-08), for discussion between the authors of War of the Ring bots: 0.2 with Warriors of
+Middle-earth, backwards compatible (a 0.1 bot plays the base game unchanged, a 0.2 bot the rulesets it declares;
+CHANGELOG.md). The hosted referee speaks 0.3 from its next update, and offers Warriors of Middle-earth games once the
+expansion is released on the site. Issues and pull requests are welcome, especially on the open points at the end of the spec.
 
 ## Licence and trademarks
 

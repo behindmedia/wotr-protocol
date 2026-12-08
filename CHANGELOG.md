@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.3, 2026-12-08: Warriors of Middle-earth
+
+0.3 adds the expansion **Warriors of Middle-earth** (§15): the rulesets `wome`, `wome:treebeard`, and both expansions
+together, `lome+wome`, `lome+wome:council`, `lome+wome:treebeard`, `lome+wome:council,treebeard`; their cards, The
+Western Way, Treebeard, the six factions and the Faction dice in [`vocabulary-0.3.json`](vocabulary/vocabulary-0.3.json)
+(marked `"expansion": "wome"`); twelve decision kinds (`DISCARD_EXCESS_FACTION_CARD`, `DEAD_MEN_ESCORT`,
+`FACTION_FOLLOW`, `DISBAND_ARMY_OF_THE_DEAD`, `FACTION_MOVE`, `FACTION_ATTACK_CONTINUE`, `FACTION_RETREAT`,
+`FACTION_ADVANCE`, `TRANSPORT_SELECTION`, `COMPANION_FLIGHT`, `ACTION_DIE`, `FACTION_ENTRY`), options and die actions,
+the Faction die as `die` 11, the view's `wome` object, the `random_faction_die` event and the expansion's hidden
+choices. Six conformance games: 401 and 402 (`wome`), 501 and 502 (`wome:treebeard`), 601 (`lome+wome`), 602
+(`lome+wome:council,treebeard`).
+
+Backwards compatible: a 0.1 or 0.2 bot is only ever given the rulesets it declares, and nothing of the base game or
+Lords of Middle-earth changes. The hosted referee says `wotr-bot/0.3` from its next update and offers Warriors of
+Middle-earth games once the expansion is released on wotr.behindmedia.com. The example bot speaks 0.3 and declares
+every ruleset; its `--rulesets` keeps `lome+wome:council,treebeard` whole (a comma before `base`, `lome` or `wome`
+separates rulesets).
+
+Two corrections to the 0.2 file, carried in 0.3 (0.1's and 0.2's files stay as published): `fp-strat-20` is "Swords
+in Eriador", as printed (they said "Swords of Eriador"); `CARD_CHOICE` lists `move_companion` (a card's move of a
+Companion, every ruleset), and `LEADER_REROLL` (§5, the official rules) is listed with its `card_choice`.
+
 ## 0.2, 2026-12-02: five rulings
 
 The protocol is unchanged. The reference referee follows five rulings decided after an audit of the Card Almanac's
