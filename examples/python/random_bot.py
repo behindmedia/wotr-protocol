@@ -9,7 +9,7 @@ Two ways to connect:
       python3 random_bot.py
 
   Remote, dialling a referee's WebSocket with a token (in the URL, or with --token in the hello):
-      python3 random_bot.py --connect wss://wotr.behindmedia.com/referee --token YOUR-TOKEN
+      python3 random_bot.py --connect wss://wotr.eu/referee --token YOUR-TOKEN
       python3 random_bot.py --connect "ws://localhost:8765/referee?token=YOUR-TOKEN"
 
 Options: --seed S (this bot's own generator; otherwise each game's seed_bot), --name NAME, --events (ask for the event

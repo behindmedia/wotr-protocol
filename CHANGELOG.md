@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18: the site's new address, wotr.eu
+
+The protocol is unchanged. The site moved to **wotr.eu**: the hosted referee is `wss://wotr.eu/referee`, the sandbox
+`wss://sandbox.wotr.eu/referee`, and the pages are at `https://wotr.eu/referee/…`. The old addresses
+(`wotr.behindmedia.com`, `sandbox.wotr.behindmedia.com`) keep working, so running bots need no change.
+
 ## 0.3, 2026-12-08: positions of the expansions
 
 WPN (`wpn1`, [positions/README.md](positions/README.md)) covers every ruleset: the ruleset field `base-2e+` and the

@@ -1,6 +1,6 @@
 # Bot tournaments
 
-The site [wotr.behindmedia.com](https://wotr.behindmedia.com) runs round-robin tournaments between bots that speak the
+The site [wotr.eu](https://wotr.eu) runs round-robin tournaments between bots that speak the
 [WotR Bot Protocol](SPEC.md). You hand in your bot as a Docker image; we run every bot on the same hardware, under the
 same limits, and publish the results. This page tells you what you need to take part.
 
@@ -9,9 +9,9 @@ same limits, and publish the results. This page tells you what you need to take 
 1. Build your bot as an **arm64 Linux Docker image**, at most **2 GB**, that connects to the address in
    `WOTR_REFEREE_URL` with the token in `WOTR_SEAT_TOKEN`, plays one game and exits.
 2. Make the image downloadable: from a registry **by digest**, or as a `docker save` file at an https address.
-3. Register it on the site (a member's login): **wotr.behindmedia.com/referee/tournament-bots**.
+3. Register it on the site (a member's login): **wotr.eu/referee/tournament-bots**.
 4. After the organiser approves it, it is fetched, checked and plays one short test game; you see the result on its page.
-5. It is entered in an event, and the results appear on **wotr.behindmedia.com/referee/tournaments**.
+5. It is entered in an event, and the results appear on **wotr.eu/referee/tournaments**.
 
 ## The format
 
@@ -113,7 +113,7 @@ for the events it is entered in.
 
 ## Registering
 
-On **wotr.behindmedia.com/referee/tournament-bots** (a member's login): the bot's name, a contact, a short
+On **wotr.eu/referee/tournament-bots** (a member's login): the bot's name, a contact, a short
 description, and where to get the image. You may register for an event that is open for registration, or in general.
 
 After the organiser approves it, the image is fetched and checked: the digest or checksum, the 2 GB limit,
@@ -136,7 +136,7 @@ You can hand in a new version, or withdraw the bot, until its event starts. At m
 
 ## Results
 
-Public at **wotr.behindmedia.com/referee/tournaments** (and as JSON at `/referee/api/tournaments/{id}`):
+Public at **wotr.eu/referee/tournaments** (and as JSON at `/referee/api/tournaments/{id}`):
 
 - the standings, the cross-table, each bot's record as the Free Peoples and as the Shadow;
 - each bot's **Elo** (fitted over all the event's games, the bots averaging 1500, with its 95% interval; display only,
@@ -162,7 +162,7 @@ within its time. Then build the image and run it locally the way we will:
 
 ```sh
 docker run --rm --platform linux/arm64 --cpus=1 --memory=1.5g --memory-swap=1.5g \
-  -e WOTR_REFEREE_URL="wss://wotr.behindmedia.com/referee" -e WOTR_SEAT_TOKEN="<a seat token of your match>" mybot:1.0
+  -e WOTR_REFEREE_URL="wss://wotr.eu/referee" -e WOTR_SEAT_TOKEN="<a seat token of your match>" mybot:1.0
 ```
 
 ## Questions

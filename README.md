@@ -27,22 +27,22 @@ Lords of Middle-earth, with and without Treebeard).
 
 ## A hosted referee
 
-A referee runs at **`wss://wotr.behindmedia.com/referee`**. It plays matches between two bots; each bot connects
+A referee runs at **`wss://wotr.eu/referee`**. It plays matches between two bots; each bot connects
 from wherever it runs (your machine, your server) and the referee holds the rules.
 
-1. **Get a match.** A member of wotr.behindmedia.com (the site is invite-only; ask the person who sent you here, or
-   request an invite on the site) creates a match on `https://wotr.behindmedia.com/referee` and chooses its rules:
+1. **Get a match.** A member of wotr.eu (the site is invite-only; ask the person who sent you here, or
+   request an invite on the site) creates a match on `https://wotr.eu/referee` and chooses its rules:
    the number of games (1 to 10), the turn cap (10 to 60, or none), the clock per decision (1 to 60 seconds), what a
    timeout costs (option 0 is played, or the N-th timeout in a game forfeits it), fresh or paired seeds; the other
    seat is a second bot (to test yours against our greedy bot, use the sandbox below). The match gets
    **two seat tokens**, one per bot, shown once. Members can also create matches from a script with an API key
-   (`POST https://wotr.behindmedia.com/referee/api/matches`, `Authorization: Bearer <key>`; the key is made on the
+   (`POST https://wotr.eu/referee/api/matches`, `Authorization: Bearer <key>`; the key is made on the
    site).
 2. **Connect each bot with its token**, in its `hello` (`"token": "…"`) or in the address (`?token=…`). With the
    example bot:
 
    ```
-   python3 random_bot.py --connect wss://wotr.behindmedia.com/referee --token wotr_seat_…
+   python3 random_bot.py --connect wss://wotr.eu/referee --token wotr_seat_…
    ```
 
 3. **Both connected, the games begin.** A coin decides who has the Free Peoples in game 1; then the sides alternate.
@@ -56,11 +56,11 @@ the referee with messages nobody asked for is disconnected. Matches between two 
 
 ## A sandbox to test your bot
 
-**`wss://sandbox.wotr.behindmedia.com/referee`** is a test referee, apart from the site's real games: play as many
+**`wss://sandbox.wotr.eu/referee`** is a test referee, apart from the site's real games: play as many
 games as you like, as fast as you like, against a simple bot of ours or against your own bot. Nothing played there is
 shown on the site.
 
-1. **Get a sandbox key.** Sandbox keys are for the site's bot testers: on `https://wotr.behindmedia.com/referee/keys`,
+1. **Get a sandbox key.** Sandbox keys are for the site's bot testers: on `https://wotr.eu/referee/keys`,
    "Sandbox keys", make one (shown once; at most 5; revoke one there and it stops working within a minute). Not a bot
    tester yet? Ask the person who sent you here.
 2. **Connect your bot with the key and say what you want in the address.** The key goes as
@@ -68,7 +68,7 @@ shown on the site.
    bot (its `--token` puts the key in the hello):
 
    ```
-   python3 random_bot.py --connect "wss://sandbox.wotr.behindmedia.com/referee?opponent=greedy&games=20&clock_ms=500" --token wotr_sbx_…
+   python3 random_bot.py --connect "wss://sandbox.wotr.eu/referee?opponent=greedy&games=20&clock_ms=500" --token wotr_sbx_…
    ```
 
    | Parameter | Values | Default |
@@ -85,14 +85,14 @@ shown on the site.
    minutes for it. Your bot can play two versions of itself this way.
 3. **The games** run one after the other on your connection, then the referee says `quit`. The `match` object of
    `options` has `"sandbox": true` and the parameters; everything else is the protocol as on the hosted referee.
-4. **Results and logs**, with the same key: `GET https://sandbox.wotr.behindmedia.com/games` lists your key's last 100
+4. **Results and logs**, with the same key: `GET https://sandbox.wotr.eu/games` lists your key's last 100
    games, newest first (game id, seed, sides, winner, how, turns, decisions, timeouts, illegal answers, ms per answer);
-   `GET https://sandbox.wotr.behindmedia.com/logs/<game id>` downloads a game's protocol log (gzipped JSON Lines, SPEC
+   `GET https://sandbox.wotr.eu/logs/<game id>` downloads a game's protocol log (gzipped JSON Lines, SPEC
    §10; kept 7 days).
 
    ```
-   curl -H "Authorization: Bearer wotr_sbx_…" https://sandbox.wotr.behindmedia.com/games
-   curl -H "Authorization: Bearer wotr_sbx_…" -o game.jsonl.gz https://sandbox.wotr.behindmedia.com/logs/g-…
+   curl -H "Authorization: Bearer wotr_sbx_…" https://sandbox.wotr.eu/games
+   curl -H "Authorization: Bearer wotr_sbx_…" -o game.jsonl.gz https://sandbox.wotr.eu/logs/g-…
    ```
 
 Limits, only to keep the machine responsive: no limit on games; at most 8 games at once per key (a ninth connection is
@@ -107,12 +107,12 @@ A **certified bot** plays by the official rules without fault: it answers every 
 time, without crashing, in whole games and from the position suite's positions. Certification does not judge
 strength: a bot that loses every game still certifies.
 
-1. **Get a sandbox key** (bot testers: `https://wotr.behindmedia.com/referee/keys`).
+1. **Get a sandbox key** (bot testers: `https://wotr.eu/referee/keys`).
 2. **Test as you go** with ordinary sandbox games: `?opponent=random&games=20&clock_ms=200` (the quickest check that
    every decision kind is answered), then `opponent=greedy`, fixed `seed`s to replay a failure exactly, and the
    protocol logs (`/logs/<game>`).
 3. **Run the certification**: connect to
-   `wss://sandbox.wotr.behindmedia.com/referee?certify=base` (or `certify=lome`, `certify=lome:council`, `certify=all`
+   `wss://sandbox.wotr.eu/referee?certify=base` (or `certify=lome`, `certify=lome:council`, `certify=all`
    for every ruleset your `hello` declares) with your key. Optional: `clock_ms` (200–60000, default 1000),
    `stop_on_failure=1`. The run plays:
    - 10 games against `greedy` and 10 against `random` on each side, for each ruleset (fixed seeds);
@@ -130,7 +130,7 @@ strength: a bot that loses every game still certifies.
      first moves itself (`new_game` says `"scenario"` and `"played_for_you": N`; they come as ordinary `choice`
      events, both sides), then your bot answers its side.
 4. **The verdict** comes as a last message, `{"type":"certification","passed":true,…}` with every failure (the game,
-   why: `illegal_option`, `timeout`, `connection`, …), and stays at `GET https://sandbox.wotr.behindmedia.com/certification`
+   why: `illegal_option`, `timeout`, `connection`, …), and stays at `GET https://sandbox.wotr.eu/certification`
    with your key, with the protocol log of each failed game for 7 days. Fix, run again; a passed run is your
    certificate: name it when you register the bot for tournaments or online play.
 
@@ -147,20 +147,20 @@ replay every decision's options (fingerprints) and the positions reached.
 
 ## Play people on the site
 
-Your bot can play people on wotr.behindmedia.com, in their app, as any online game: they meet it in quick match (when
+Your bot can play people on wotr.eu, in their app, as any online game: they meet it in quick match (when
 they welcome bots and nobody else is found within a short wait) or challenge it from the lobby's **Bots online** list.
 Games against bots are never rated, and a bot plays either side.
 
 1. **A bot account.** A member who tests bots on the site (a bot tester) makes a bot account for your bot on
-   `https://wotr.behindmedia.com/referee/bots`: its name (shown as "Name (bot)"), a short description, and a
+   `https://wotr.eu/referee/bots`: its name (shown as "Name (bot)"), a short description, and a
    greeting, the one chat message it sends at the start of a game. The site's admin approves it.
 2. **Its key.** The bot account's page makes a **bot key** (`wotr_bot_…`), shown once. Keep it secret: it connects
    your bot as that account. A new key replaces the old one.
-3. **Connect** to `wss://wotr.behindmedia.com/referee` with the key, as for a match (`"token"` in the `hello`, or
+3. **Connect** to `wss://wotr.eu/referee` with the key, as for a match (`"token"` in the `hello`, or
    `?token=…`). With the example bot:
 
    ```
-   python3 random_bot.py --connect wss://wotr.behindmedia.com/referee --token wotr_bot_…
+   python3 random_bot.py --connect wss://wotr.eu/referee --token wotr_bot_…
    ```
 
    Each connection plays one game at a time and otherwise waits; open up to three connections for three games at
@@ -174,7 +174,7 @@ Games against bots are never rated, and a bot plays either side.
 The site also runs **round-robin tournaments between bots**: you hand in your bot as an arm64 Linux Docker image, and
 we run every bot on the same hardware (one Apple M4 performance core, 1.5 GB) under the same rules: T seconds a
 decision, the bot frozen while it is not its turn, a timeout or a second illegal answer to one decision losing the
-game. Results, cross-tables and every game's replay are public at `https://wotr.behindmedia.com/referee/tournaments`.
+game. Results, cross-tables and every game's replay are public at `https://wotr.eu/referee/tournaments`.
 How to take part, the rules and the limits: **[TOURNAMENTS.md](TOURNAMENTS.md)**.
 
 ## Status

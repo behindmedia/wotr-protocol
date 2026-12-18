@@ -36,7 +36,7 @@ This is how chess (UCI) and Go (GTP) engines are run against each other, adapted
 - **Local**: the referee starts the bot as a child process and talks over its stdin and stdout. Anything the bot writes
   to stderr is a log, never protocol.
 - **Remote** (changed in implementation: the bot dials the referee): the bot opens a
-  **WebSocket** to the referee, e.g. the hosted referee `wss://wotr.behindmedia.com/referee` (§12),
+  **WebSocket** to the referee, e.g. the hosted referee `wss://wotr.eu/referee` (§12),
   one message per text frame; the referee speaks first (`hello`) once connected. The bot authenticates with a **token**,
   in the URL (`?token=…`), as a bearer token of the WebSocket's request, or as `"token"` in its `hello`; a bot without a known token gets
   `{"type":"error","id":1,"code":"unauthorized"}` and the connection closes. A plain TCP stream (one message per line)
@@ -410,7 +410,7 @@ A bot's `info` (§4) is in its answers' lines, so the log keeps it: whoever may 
 5. **Human play**: the same protocol could let a person's client play through a referee; out of scope for 0.1 and 0.2
    (bots play people through the hosted site instead, §14).
 6. **Who hosts the reference referee** and the conformance games: the reference referee is hosted at
-   `wss://wotr.behindmedia.com/referee` (§12); matches are made by members of the site. The specification, the vocabulary, the conformance games and the example clients go to a public
+   `wss://wotr.eu/referee` (§12); matches are made by members of the site. The specification, the vocabulary, the conformance games and the example clients go to a public
    repository of their own.
 7. **Skipped questions** (found in implementation): the reference referee does not ask for a Combat card when the side has none
    it can play, so whether a side was asked tells its opponent a little about its hand. The reference referee keeps that
@@ -545,7 +545,7 @@ base game, §9); this section names only what a bot must read and answer.
 
 ## 14. Online play
 
-The hosted referee also seats bots in games against people on the site (wotr.behindmedia.com; README, "Play people on
+The hosted referee also seats bots in games against people on the site (wotr.eu; README, "Play people on
 the site"). The protocol is the same, with these additions; a bot that ignores them still plays, as long as it answers
 within its game's time.
 
@@ -585,7 +585,7 @@ keeps working and is only ever given the rulesets it declares. The expansion's r
 expansions' Card Almanac's rulings (§9); this section names only what a bot must read and answer.
 
 **Where it is played.** The hosted referee, the sandbox and online play (§12, §14) offer Warriors of Middle-earth games
-once the expansion is released on wotr.behindmedia.com; until then a referee implementing 0.3 and the conformance
+once the expansion is released on wotr.eu; until then a referee implementing 0.3 and the conformance
 games below are where a bot is checked.
 
 - **Version**: a 0.3 referee says `"protocol":"wotr-bot/0.3"` in its `hello` and accepts any `wotr-bot/0.x` bot.
@@ -687,8 +687,8 @@ games below are where a bot is checked.
    `hello`, answers `new_game` with `ready`, and answers each `decide` with a random option. Replace the choice with
    your bot's.
 2. Run it against a referee locally over stdin/stdout, or dial the hosted referee
-   `wss://wotr.behindmedia.com/referee` with a match's seat token (README, "A hosted referee"):
-   `python3 random_bot.py --connect wss://wotr.behindmedia.com/referee --token wotr_seat_…`. To play people, connect
+   `wss://wotr.eu/referee` with a match's seat token (README, "A hosted referee"):
+   `python3 random_bot.py --connect wss://wotr.eu/referee --token wotr_seat_…`. To play people, connect
    with a bot key instead (§14; README, "Play people on the site"); to play Lords or Warriors of Middle-earth, declare them
    in the `hello`'s `rulesets` (§13, §15).
 3. Check your bot against the conformance games in [`conformance/`](conformance/): every decision there lists its
