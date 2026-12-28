@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3, 2026-12-28: "Rage of the Dunlendings" and a besieged Moria
+
+The protocol is unchanged. A correction of the reference referee: **"Rage of the Dunlendings"** (base) recruits in a
+free region, so Moria is no longer offered while a Free Peoples Army besieges it (rulebook p. 10; Card Almanac p. 34).
+It is still offered when the Shadow besieges a Free Peoples Army there. A bot that works out its own moves must leave
+that option out; a bot that picks from the offered options needs no change.
+
+The position suite: one entry more, `hand-rage-of-the-dunlendings-besieged-moria-0`, also a scenario (699 entries, 115
+scenarios). Every other entry and all conformance games are unchanged.
+
 ## 2026-12-18: the site's new address, wotr.eu
 
 The protocol is unchanged. The site moved to **wotr.eu**: the hosted referee is `wss://wotr.eu/referee`, the sandbox
