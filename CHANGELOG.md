@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3, 2026-12-29: "The Black Captain Commands" and "Long Battle"
+
+The protocol is unchanged. The hosted referee follows these rulings from its next update:
+
+- **"The Black Captain Commands"** (base) recruits Nazgûl only in a free region or an own besieged Stronghold (rulebook
+  p. 27).
+- **"Long Battle"** (Warriors of Middle-earth) is also playable without an Army with Leadership, just to draw the card.
+
+A bot that works out its own moves must follow these; a bot that picks from the offered options needs no change. The
+position suite and the conformance games are unchanged.
+
 ## 0.3, 2026-12-29: rulings on the expansions
 
 The protocol is unchanged. The reference referee follows these rulings:
