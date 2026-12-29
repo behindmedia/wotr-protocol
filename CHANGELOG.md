@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3, 2026-12-29: rulings on the expansions
+
+The protocol is unchanged. The reference referee follows these rulings:
+
+- **"Fire and Shadow"**: the Hobbits of the Shire may cancel its Eye; they are eliminated and the Balrog survives.
+- **"Madness and Horror"** may recruit in a free Lórien under "A Power too Great". It is also offered without a target,
+  for no effect (`no_effect`).
+- **"We Won't Go Back"** also applies to a Sméagol tile drawn by "Orc Patrol", "Isildur's Bane" or "Foul Thing from the
+  Deep".
+- **"The Gates are Closed"** counts as a Hunt for "We Won't Go Back" and "We Shall Get It". This replaces the ruling of
+  2026-12-02.
+- **"Armed by Saruman"**: the Dunlendings may also take the hits of "With Doom We Come".
+
+A bot that works out its own moves must follow these; a bot that picks from the offered options needs no change.
+
+Conformance games 201, 202, 302 and 602 have new fingerprints and option numbers (`o`) at the steps where "Madness and
+Horror" is now offered for no effect; the choices, the results and the final views are unchanged. The other games are
+unchanged.
+
 ## 0.3, 2026-12-28: "Rage of the Dunlendings" and a besieged Moria
 
 The protocol is unchanged. A correction of the reference referee: **"Rage of the Dunlendings"** (base) recruits in a
