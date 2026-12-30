@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3, 2026-12-30: a suite entry for "The Black Captain Commands"
+
+The protocol is unchanged. The position suite: one entry more, `hand-black-captain-commands-unfree-0`, also a scenario
+(700 entries, 116 scenarios): the Witch-king without an Army, beside a Free Peoples Army, so "The Black Captain
+Commands" offers no recruitment and the bot must choose to move the Nazgûl or to skip. Every other entry and all
+conformance games are unchanged.
+
 ## 0.3, 2026-12-29: "The Black Captain Commands" and "Long Battle"
 
 The protocol is unchanged. The hosted referee follows these rulings from its next update:
